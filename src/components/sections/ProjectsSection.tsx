@@ -1,0 +1,148 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PROJECTS_CONTENT } from "../../data/content";
+
+interface ProjectsSectionProps {
+  activeIndex: number;
+  onChangeIndex: (index: number) => void;
+}
+
+export function ProjectsSection({
+  activeIndex,
+  onChangeIndex,
+}: ProjectsSectionProps) {
+  const items = PROJECTS_CONTENT.items;
+  const active = items[activeIndex] ?? items[0];
+
+  const handlePrev = () => {
+    onChangeIndex((activeIndex - 1 + items.length) % items.length);
+  };
+
+  const handleNext = () => {
+    onChangeIndex((activeIndex + 1) % items.length);
+  };
+
+  return (
+    <section
+      id="projects"
+      className="relative flex min-h-screen flex-col justify-center px-5 py-24 sm:px-10 lg:px-16"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <p className="font-mono-label mb-2 text-xs font-medium tracking-widest text-[var(--text-muted)] uppercase">
+          {PROJECTS_CONTENT.eyebrow}
+        </p>
+        <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          {PROJECTS_CONTENT.headline}
+        </h2>
+
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+          {/* Center-left: Mobile card preview; desktop uses the 3D ProjectFrame */}
+          <div className="lg:col-span-7">
+            <div className="glass-card relative flex aspect-[16/10] w-full flex-col justify-between rounded-[2rem] border-2 border-[var(--border-subtle)] p-6 sm:p-8 lg:pointer-events-none lg:opacity-0">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-label rounded-full bg-[var(--accent-purple-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-purple)]">
+                  {active.indexLabel} / 0{items.length}
+                </span>
+                <span className="font-mono-label rounded-full bg-[var(--accent-pink-soft)] px-3 py-1 text-[11px] font-medium text-[var(--accent-pink)]">
+                  {active.status}
+                </span>
+              </div>
+
+              <div className="my-auto py-4">
+                <p className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                  {active.title}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {active.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono-label rounded-md border border-[var(--border-subtle)] bg-[var(--surface-card-strong)] px-2.5 py-1 text-[10px] font-medium uppercase text-[var(--text-secondary)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Active project details + carousel controls */}
+          <div className="glass-card flex flex-col gap-5 rounded-3xl p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div className="flex items-center justify-between">
+                <p className="font-mono-label text-2xl font-bold text-[var(--text-primary)]">
+                  {active.indexLabel}
+                  <span className="text-sm font-normal text-[var(--text-muted)]">
+                    {" "}
+                    / 0{items.length}
+                  </span>
+                </p>
+                <span className="font-mono-label rounded-full bg-[var(--accent-pink-soft)] px-3 py-1 text-[11px] font-medium text-[var(--accent-pink)]">
+                  {active.status}
+                </span>
+              </div>
+
+              <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                {active.title}
+              </h3>
+              <p className="font-mono-label mt-1 text-xs text-[var(--accent-purple)]">
+                {active.subtitle}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                {active.description}
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {active.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono-label rounded-md border border-[var(--border-subtle)] bg-[var(--surface-card-strong)] px-2.5 py-1 text-[10px] font-medium uppercase text-[var(--text-secondary)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+              <div className="flex items-center gap-2">
+                {items.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onChangeIndex(idx)}
+                    aria-label={`Select project ${idx + 1}`}
+                    className={`h-2.5 rounded-full transition-all ${
+                      idx === activeIndex
+                        ? "w-7 bg-[var(--accent-purple)]"
+                        : "w-2.5 bg-[var(--border-subtle)] hover:bg-[var(--text-muted)]"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  className="glass-pill flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-primary)] transition-transform hover:scale-105"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  className="glass-pill flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-primary)] transition-transform hover:scale-105"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
