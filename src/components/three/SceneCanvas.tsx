@@ -1,5 +1,6 @@
+import { useProgress } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import type { ThemeMode } from "../../data/content";
 import { CameraRig } from "./CameraRig";
 import { Character } from "./Character";
@@ -17,6 +18,34 @@ interface SceneCanvasProps {
   activeProjectIndex: number;
   theme: ThemeMode;
   reducedMotion: boolean;
+  onLoadProgress?: (percent: number) => void;
+  onReady?: () => void;
+}
+
+function LoadReporter({
+  onLoadProgress,
+  onReady,
+}: {
+  onLoadProgress?: (percent: number) => void;
+  onReady?: () => void;
+}) {
+  const { active, progress } = useProgress();
+
+  useEffect(() => {
+    onLoadProgress?.(progress);
+    if (!active && progress >= 100) {
+      onReady?.();
+    }
+  }, [active, progress, onLoadProgress, onReady]);
+
+  useEffect(() => {
+    // Signal ready if no external assets are pending
+    if (!active && progress === 0) {
+      onReady?.();
+    }
+  }, [active, progress, onReady]);
+
+  return null;
 }
 
 export default function SceneCanvas({
@@ -25,6 +54,8 @@ export default function SceneCanvas({
   activeProjectIndex,
   theme,
   reducedMotion,
+  onLoadProgress,
+  onReady,
 }: SceneCanvasProps) {
   return (
     <div
@@ -39,6 +70,7 @@ export default function SceneCanvas({
       >
         <SceneEnvironment theme={theme} />
         <CameraRig progress={progress} reducedMotion={reducedMotion} />
+        <LoadReporter onLoadProgress={onLoadProgress} onReady={onReady} />
         <Suspense fallback={null}>
           <Character
             progress={progress}
