@@ -7,6 +7,21 @@ export default defineConfig({
   resolve: {
     dedupe: ["react", "react-dom", "three"],
   },
+  optimizeDeps: {
+    include: [
+      "three",
+      "@react-three/fiber",
+      "gsap",
+      "lenis",
+      "stats.js",
+      "hls.js",
+      "use-sync-external-store/shim",
+      "use-sync-external-store/shim/with-selector",
+      "use-sync-external-store/shim/with-selector.js",
+      "zustand",
+    ],
+    exclude: ["@react-three/drei"],
+  },
   server: {
     watch: {
       ignored: ["**/avatar.glb", "**/avatar.zip", "**/avatar/**"],

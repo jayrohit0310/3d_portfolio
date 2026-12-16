@@ -44,24 +44,24 @@ interface FloatingKeySpec {
 const KEY_SPECS: FloatingKeySpec[] = [
   {
     letter: "J",
-    position: [-1.25, 1.35, -0.75],
-    rotation: [0.18, 0.35, -0.14],
+    position: [-1.25, 1.45, -0.65],
+    rotation: [0.58, 0.32, -0.12],
     bg: "#b8f227",
     ink: "#111216",
     phase: 0,
   },
   {
     letter: "A",
-    position: [0.15, 1.95, -1.05],
-    rotation: [0.22, -0.1, 0.08],
+    position: [0.05, 2.05, -0.95],
+    rotation: [0.55, -0.06, 0.06],
     bg: "#f8fafc",
     ink: "#111216",
     phase: 1.7,
   },
   {
     letter: "Y",
-    position: [1.3, 1.3, -0.7],
-    rotation: [0.16, -0.38, 0.14],
+    position: [1.28, 1.4, -0.6],
+    rotation: [0.58, -0.34, 0.12],
     bg: "#ec4899",
     ink: "#ffffff",
     phase: 3.1,
@@ -90,7 +90,7 @@ export function HeroKeycaps({ progress, reducedMotion }: HeroKeycapsProps) {
   return (
     <PropStage sectionIndex={0} progress={progress} reducedMotion={reducedMotion}>
       {/* Purple rounded seat keycap under character */}
-      <group position={[0, 0.15, 0]}>
+      <group position={[0, 0.3, 0]}>
         <RoundedBox
           args={[1.05, 0.28, 1.05]}
           radius={0.1}

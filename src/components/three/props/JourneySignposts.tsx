@@ -36,7 +36,8 @@ export function JourneySignposts({
 
         {/* Milestone nodes & signposts */}
         {items.map((item, idx) => {
-          const x = -1.2 + idx * 1.2;
+          const step = items.length > 1 ? 2.4 / (items.length - 1) : 0;
+          const x = items.length > 1 ? -1.2 + idx * step : 0;
           const color = ACCENT_HEX[item.accent];
           return (
             <group key={item.id} position={[x, 0, 0]}>

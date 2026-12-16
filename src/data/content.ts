@@ -18,7 +18,6 @@ export interface SectionMeta {
 export interface StatItem {
   value: string;
   label: string;
-  isTodo?: boolean;
 }
 
 export interface SkillPillar {
@@ -43,11 +42,14 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   description: string;
+  highlights?: string[];
   tags: string[];
+  role: string;
+  team?: string;
   status: string;
+  githubUrl?: string;
   liveUrl?: string;
-  repoUrl?: string;
-  isTodo?: boolean;
+  screenshot?: string;
 }
 
 export interface JourneyItem {
@@ -58,7 +60,12 @@ export interface JourneyItem {
   organization: string;
   description: string;
   accent: "purple" | "lime" | "pink";
-  isTodo?: boolean;
+}
+
+export interface ContactLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
 }
 
 export const SECTIONS: SectionMeta[] = [
@@ -74,29 +81,33 @@ export const SECTIONS: SectionMeta[] = [
 export const SITE_META = {
   monogram: "JR",
   fullName: "Jay Rohit",
-  tagline: "B.Tech IT • CSPIT CHARUSAT '28",
+  tagline: "B.Tech IT Student · Full-Stack Developer · Python Programmer",
+  location: "Changa, Gujarat, India",
+  motto: "Learn · Build · Solve · Improve",
   copyright: "© 2026 Jay Rohit",
 };
 
 export const HERO_CONTENT = {
-  eyebrow: "JAY ROHIT — CSPIT CHARUSAT '28",
-  headline: "Data & code, built to move.",
+  eyebrow: "JAY ROHIT — CHANGA, GUJARAT, INDIA",
+  headline: "Learn · Build · Solve · Improve.",
   subcopy:
-    "B.Tech Information Technology student at CSPIT, CHARUSAT (graduating 2028). Exploring Data Science, Analytics, and Software Development.",
+    "B.Tech IT Student · Full-Stack Developer · Python Programmer at CSPIT, CHARUSAT University.",
   primaryCta: "Explore Projects",
   secondaryCta: "Get in Touch",
-  stageHint: "3D Character & Rounded Keycaps Stage — Phase 3",
 };
 
 export const ABOUT_CONTENT = {
   eyebrow: "< ABOUT >",
-  headline: "From raw datasets to clean, working software.",
-  bio: "I'm Jay Rohit, a B.Tech IT undergraduate at CSPIT, CHARUSAT graduating in 2028. My focus sits at the intersection of Data Science/Analytics and Software Development — turning messy data into clear insights and building reliable applications around them.",
+  headline: "B.Tech IT Student · Full-Stack Developer · Python Programmer",
+  location: "Changa, Gujarat, India",
+  bio: "I'm a 3rd-year B.Tech Information Technology student at CSPIT, CHARUSAT University, interested in full-stack development, Python, data analytics, data science and machine learning. I enjoy building practical applications that solve real-world problems, and I keep improving through hands-on projects and daily coding practice.",
+  currentlyExploring:
+    "Full-Stack -> Backend Engineering -> Data Analytics -> Data Science -> Machine Learning",
   stats: [
-    { value: "2028", label: "EXPECTED GRADUATION" },
-    { value: "B.Tech", label: "INFORMATION TECHNOLOGY" },
-    { value: "CSPIT", label: "CHARUSAT UNIVERSITY" },
-    { value: "TODO", label: "ADD PERSONAL METRIC", isTodo: true },
+    { value: "2028", label: "Graduating" },
+    { value: "3rd", label: "Year, B.Tech IT" },
+    { value: "2", label: "Completed projects" },
+    { value: "5", label: "Programming languages" },
   ] satisfies StatItem[],
 };
 
@@ -105,28 +116,64 @@ export const SKILLS_CONTENT = {
   watermark: "Skills & focus.",
   pillars: [
     {
-      id: "data-science",
-      title: "Data Science & Analytics",
+      id: "languages-fullstack",
+      title: "Languages & Full-Stack",
       description:
-        "Cleaning datasets, exploratory data analysis, statistical reasoning, and turning numbers into readable visual stories.",
-      tags: ["TODO: ADD CORE LIBRARIES", "EDA", "ANALYTICS"],
+        "Frontend: HTML5, CSS3, JavaScript, React.js. Backend: Python, Flask, FastAPI, Node.js, Express.js.",
+      tags: [
+        "C",
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "React.js",
+        "Flask",
+        "FastAPI",
+        "Node.js",
+        "Express.js",
+      ],
       accent: "purple",
     },
     {
-      id: "software-dev",
-      title: "Software Development",
+      id: "databases-tools",
+      title: "Databases & Developer Tools",
       description:
-        "Designing structured, maintainable codebases and full-stack interfaces with attention to clarity, speed, and usability.",
-      tags: ["TODO: ADD LANGUAGES", "WEB", "APIS"],
+        "Relational and NoSQL databases paired with everyday version control, editor, container, and networking tools.",
+      tags: [
+        "MySQL",
+        "SQLite",
+        "Oracle",
+        "MongoDB",
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Cursor",
+        "Docker",
+        "Cisco Packet Tracer",
+      ],
       accent: "lime",
     },
     {
-      id: "problem-solving",
-      title: "CS Fundamentals & Systems",
+      id: "data-science",
+      title: "Data Science & Analytics",
       description:
-        "Building strong foundations in data structures, algorithms, databases, and collaborative engineering workflows.",
-      tags: ["DSA", "DBMS", "GIT"],
+        "Python, Math and Statistics — learning path: Data Analytics -> Data Science -> Machine Learning.",
+      tags: ["Python", "Math & Statistics", "Data Analytics", "Data Science", "ML"],
       accent: "pink",
+    },
+    {
+      id: "dsa-soft-skills",
+      title: "DSA, Practice & Soft Skills",
+      description:
+        "DSA problem solving (Arrays, Strings, Searching, Sorting, Hashing, Recursion). Practice platforms: LeetCode, HackerRank, GeeksforGeeks.",
+      tags: [
+        "Communication",
+        "Problem Solving",
+        "Critical Thinking",
+        "Teamwork",
+        "Leadership",
+      ],
+      accent: "purple",
     },
   ] satisfies SkillPillar[],
 };
@@ -136,76 +183,90 @@ export const AI_TOOLKIT_CONTENT = {
   watermark: "AI Toolkit.",
   items: [
     {
-      id: "research",
-      title: "Research & Exploration",
-      description:
-        "TODO: Describe how you use AI tools for literature synthesis, dataset discovery, and technical exploration.",
-      tags: ["TODO: TOOL 1", "SYNTHESIS"],
+      id: "cursor",
+      title: "Cursor",
+      description: "AI-assisted coding.",
+      tags: ["AI-ASSISTED CODING"],
       accent: "purple",
     },
     {
-      id: "prototyping",
-      title: "Rapid Prototyping",
-      description:
-        "TODO: Describe how you accelerate boilerplate, notebooks, and UI experiments while keeping architecture clean.",
-      tags: ["TODO: TOOL 2", "PROTOTYPING"],
+      id: "antigravity",
+      title: "Antigravity",
+      description: "Vibe coding.",
+      tags: ["VIBE CODING"],
       accent: "lime",
     },
     {
-      id: "verification",
-      title: "Code Review & Testing",
-      description:
-        "TODO: Describe how you validate outputs, write edge-case tests, and inspect every line before shipping.",
-      tags: ["TODO: TOOL 3", "QUALITY"],
+      id: "perplexity",
+      title: "Perplexity",
+      description: "Research.",
+      tags: ["RESEARCH"],
       accent: "pink",
-    },
-    {
-      id: "automation",
-      title: "Data & Workflow Automation",
-      description:
-        "TODO: Describe any scripts, pipelines, or agentic workflows you are experimenting with.",
-      tags: ["TODO: TOOL 4", "AUTOMATION"],
-      accent: "purple",
     },
   ] satisfies AiWorkflowItem[],
 };
 
 export const PROJECTS_CONTENT = {
   eyebrow: "< SELECTED WORK >",
-  headline: "Projects & experiments.",
+  headline: "Projects & builds.",
   items: [
     {
-      id: "project-1",
+      id: "digital-voting-system",
       indexLabel: "01",
-      title: "TODO: Data Science / Analytics Project",
-      subtitle: "— Data Science & Visualization",
+      title: "Secure and Automated Digital Voting System",
+      subtitle: "— Software Dev · solo build",
       description:
-        "TODO: Replace with your real project summary, dataset source, methodology, and key findings.",
-      tags: ["TODO: STACK", "ANALYTICS"],
-      status: "TODO: Placeholder",
-      isTodo: true,
+        "A secure digital voting platform with controlled access that prevents unauthorized access and duplicate voting, with an admin panel and automated result declaration.",
+      highlights: [
+        "Secure voter authentication",
+        "One vote per voter",
+        "Votes cannot be changed after submission",
+        "Admin management of voters, candidates and elections",
+        "Automated results",
+      ],
+      tags: ["HTML", "CSS", "JavaScript", "Python", "Flask", "SQLite"],
+      role: "solo build",
+      status: "Completed (more features under development)",
+      githubUrl: "https://github.com/jayrohit0310/Secure-Voting-System",
+      liveUrl: "https://github.com/jayrohit0310/Secure-Voting-System",
+      screenshot: "/projects/voting-system.png",
     },
     {
-      id: "project-2",
+      id: "aura-finance",
       indexLabel: "02",
-      title: "TODO: Software Development Project",
-      subtitle: "— Full-Stack / Application",
+      title: "Aura Finance (Personal Expense Tracker)",
+      subtitle: "— Software Dev · solo build",
       description:
-        "TODO: Replace with your real application architecture, problem solved, and live/repo links.",
-      tags: ["TODO: STACK", "SOFTWARE"],
-      status: "TODO: Placeholder",
-      isTodo: true,
+        "A modern expense management app with an intuitive dashboard to track income, expenses and budgets, with analytics and downloadable reports.",
+      highlights: [
+        "Income and expense tracking",
+        "Budget management",
+        "Financial analytics",
+        "Interactive dashboard",
+        "Downloadable reports",
+        "MongoDB storage",
+      ],
+      tags: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MongoDB"],
+      role: "solo build",
+      status: "Completed (more features under development)",
+      githubUrl: "https://github.com/jayrohit0310/ExpenceTrackerAuraFinance",
+      liveUrl: "https://expence-tracker-aura-finance.vercel.app/",
+      screenshot: "/projects/aura-finance.png",
     },
     {
-      id: "project-3",
+      id: "careercraft-ai",
       indexLabel: "03",
-      title: "TODO: Academic / Hackathon Build",
-      subtitle: "— CSPIT CHARUSAT",
+      title: "CareerCraft AI",
+      subtitle: "— Software Dev / AI-ML (Coursework group project, ITUP301)",
       description:
-        "TODO: Replace with a real coursework, club, or hackathon project and your specific role.",
-      tags: ["TODO: STACK", "BUILD"],
-      status: "TODO: Placeholder",
-      isTodo: true,
+        "A full-stack web app combining AI career guidance and interview preparation.",
+      tags: ["React", "Vite", "FastAPI", "PostgreSQL", "ChromaDB", "Docker"],
+      role: "frontend + backend",
+      team: "Parth Patoliya",
+      status: "In progress",
+      githubUrl: "https://github.com/jayrohit0310/CareerAi",
+      liveUrl: "https://github.com/jayrohit0310/CareerAi",
+      screenshot: "/projects/careercraft.png",
     },
   ] satisfies ProjectItem[],
 };
@@ -217,49 +278,49 @@ export const JOURNEY_CONTENT = {
     {
       id: "charusat",
       indexLabel: "01",
-      period: "2024 — 2028",
-      title: "B.Tech in Information Technology",
-      organization: "CSPIT, CHARUSAT",
+      period: "2024-2028",
+      title: "B.Tech Information Technology",
+      organization: "CSPIT, CHARUSAT University",
       description:
-        "Pursuing undergraduate studies in Information Technology, focusing on Data Science/Analytics and Software Development.",
+        "Currently in 3rd year, focusing on full-stack development, data analytics and machine learning.",
       accent: "purple",
     },
     {
-      id: "milestone-2",
+      id: "codealpha",
       indexLabel: "02",
-      period: "TODO: YEAR",
-      title: "TODO: Internship / Club / Certification",
-      organization: "TODO: Organization",
+      period: "2026",
+      title: "Virtual Internship",
+      organization: "CodeAlpha",
       description:
-        "TODO: Add a verified milestone, leadership role, technical club, or certification here.",
+        "Successfully completed a one-month virtual internship at CodeAlpha in the domain of Python Programming, gaining practical experience in Python development, problem-solving, and building real-world applications. Key projects: Hangman Game, Stock Portfolio Tracker, Email Extractor (Regex), and Simple Chatbot. Skills gained: Python Programming, OOP Fundamentals, Regular Expressions, File Handling and Automation, Control Structures, Functions, Data Structures, and Debugging.",
       accent: "lime",
-      isTodo: true,
-    },
-    {
-      id: "milestone-3",
-      indexLabel: "03",
-      period: "TODO: YEAR",
-      title: "TODO: Next Milestone",
-      organization: "TODO: Organization",
-      description:
-        "TODO: Add another verified experience, hackathon, or research milestone here.",
-      accent: "pink",
-      isTodo: true,
     },
   ] satisfies JourneyItem[],
 };
 
 export const CONTACT_CONTENT = {
   eyebrow: "< LET'S BUILD SOMETHING >",
-  headline: "Open to data & dev opportunities.",
+  headline: "Open to collaborations & opportunities.",
   subcopy:
-    "Whether it's a data analytics collaboration, a software project, or an internship conversation — I'd love to connect.",
+    "Open to: Full-stack web apps, Python, data analytics, data science, ML, security-related and open-source collaboration.",
   displayGreeting: "Say hi.",
   ctaLabel: "Let's talk",
-  email: "TODO: jay.rohit@example.com",
+  email: "jayrohit0310@gmail.com",
   links: [
-    { label: "GitHub", href: "#contact", note: "TODO: Add GitHub URL" },
-    { label: "LinkedIn", href: "#contact", note: "TODO: Add LinkedIn URL" },
-    { label: "Resume", href: "#contact", note: "TODO: Add Resume URL" },
-  ],
+    {
+      label: "GitHub",
+      href: "https://github.com/jayrohit0310",
+      external: true,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/jay-rohit-8204ab320",
+      external: true,
+    },
+    {
+      label: "Resume",
+      href: "/Jay_Rohit_Resume.pdf",
+      external: true,
+    },
+  ] satisfies ContactLinkItem[],
 };

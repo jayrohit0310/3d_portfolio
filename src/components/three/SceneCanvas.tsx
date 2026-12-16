@@ -66,7 +66,7 @@ export default function SceneCanvas({
         shadows
         dpr={[1, 2]}
         camera={{ position: [0, 1.45, 4.2], fov: 40, near: 0.1, far: 50 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true }}
       >
         <SceneEnvironment theme={theme} />
         <CameraRig progress={progress} reducedMotion={reducedMotion} />

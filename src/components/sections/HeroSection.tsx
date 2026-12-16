@@ -9,7 +9,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col justify-end px-5 pt-24 pb-24 sm:px-10 sm:pb-28 lg:px-16"
+      className="relative flex min-h-screen flex-col justify-end px-5 pt-24 pb-20 sm:px-10 sm:pb-24 lg:px-16"
     >
       {/* Bottom split matching reference hero */}
       <div className="mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-12">

@@ -22,15 +22,18 @@ export function ContactSection() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:${CONTACT_CONTENT.email.replace("TODO: ", "")}`}
+              href={`mailto:${CONTACT_CONTENT.email}`}
               className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-lime)] px-6 py-3.5 text-sm font-bold text-[var(--accent-lime-ink)] transition-transform hover:scale-[1.03]"
             >
               <span>{CONTACT_CONTENT.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <span className="font-mono-label text-xs text-[var(--text-secondary)]">
+            <a
+              href={`mailto:${CONTACT_CONTENT.email}`}
+              className="font-mono-label text-xs text-[var(--text-secondary)] hover:text-[var(--accent-purple)]"
+            >
               {CONTACT_CONTENT.email}
-            </span>
+            </a>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -38,10 +41,11 @@ export function ContactSection() {
               <a
                 key={link.label}
                 href={link.href}
-                title={link.note}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
                 className="glass-pill rounded-full px-4 py-2 font-mono-label text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-purple)]"
               >
-                {link.label} — {link.note}
+                {link.label}
               </a>
             ))}
           </div>
@@ -57,7 +61,7 @@ export function ContactSection() {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-6 font-mono-label text-[11px] text-[var(--text-muted)]">
         <span>{SITE_META.copyright}</span>
-        <span>{SITE_META.tagline}</span>
+        <span>{SITE_META.motto}</span>
       </footer>
     </section>
   );

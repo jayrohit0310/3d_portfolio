@@ -19,59 +19,59 @@ interface StageTransform {
 }
 
 const CHARACTER_STAGES: StageTransform[] = [
-  // 0: Hero — centered, facing forward
-  { x: 0, y: 0.28, z: 0, rotY: 0 },
-  // 1: About — left side, angled toward desk/viewer
-  { x: -1.15, y: 0.15, z: 0.1, rotY: 0.45 },
-  // 2: Skills — left-center, standing
-  { x: -0.95, y: 0, z: 0.1, rotY: 0.25 },
-  // 3: AI Toolkit — left-center, standing closer
-  { x: -0.9, y: 0, z: 0.2, rotY: 0.2 },
-  // 4: Projects — far left, presenting right
-  { x: -1.35, y: 0, z: 0, rotY: 0.35 },
+  // 0: Hero — centered, seated on purple keycap
+  { x: 0, y: -0.22, z: 0, rotY: 0 },
+  // 1: About — left side, back-right 3/4 view facing desk/monitor
+  { x: -1.74, y: -0.22, z: 0.32, rotY: Math.PI - 0.55 },
+  // 2: Skills — center-left, standing
+  { x: -0.82, y: 0, z: 0.1, rotY: 0.18 },
+  // 3: AI Toolkit — center-left, standing closer
+  { x: -0.82, y: 0, z: 0.15, rotY: 0.18 },
+  // 4: Projects — far left, presenting right toward frame
+  { x: -1.72, y: 0, z: 0.05, rotY: 0.28 },
   // 5: Journey — walks left-to-right across the timeline
   { x: -0.9, y: 0, z: 0, rotY: Math.PI / 2 - 0.2 },
-  // 6: Contact — right side, seated & waving
-  { x: 1.05, y: 0.2, z: 0.1, rotY: -0.35 },
+  // 6: Contact — right side, seated on lime keycap & waving
+  { x: 1.05, y: -0.24, z: 0.15, rotY: -0.25 },
 ];
 
 type BoneOffsets = Record<string, [number, number, number]>;
 
 const SECTION_POSES: BoneOffsets[] = [
-  // 0: Hero (seated relaxed)
+  // 0: Hero (seated relaxed, arms down at lap)
   {
     Spine: [0.05, 0, 0],
     Head: [0.04, 0, 0],
-    LeftArm: [0.45, 0, 0.25],
-    LeftForeArm: [-0.95, 0, 0],
-    RightArm: [0.45, 0, -0.25],
-    RightForeArm: [-0.95, 0, 0],
+    LeftArm: [1.05, 0, 0.25],
+    LeftForeArm: [-0.75, 0, 0],
+    RightArm: [1.05, 0, -0.25],
+    RightForeArm: [-0.75, 0, 0],
     LeftUpLeg: [-1.35, 0, 0.08],
-    LeftLeg: [1.4, 0, 0],
+    LeftLeg: [-1.35, 0, 0],
     RightUpLeg: [-1.35, 0, -0.08],
-    RightLeg: [1.4, 0, 0],
+    RightLeg: [-1.35, 0, 0],
   },
   // 1: About (seated typing)
   {
     Spine: [0.16, 0, 0],
     Head: [0.1, -0.1, 0],
-    LeftArm: [0.65, 0.15, 0.15],
-    LeftForeArm: [-1.15, 0, 0],
-    RightArm: [0.65, -0.15, -0.15],
-    RightForeArm: [-1.15, 0, 0],
+    LeftArm: [0.95, 0.2, 0.35],
+    LeftForeArm: [-1.05, 0, 0],
+    RightArm: [0.95, -0.2, -0.35],
+    RightForeArm: [-1.05, 0, 0],
     LeftUpLeg: [-1.4, 0, 0.06],
-    LeftLeg: [1.45, 0, 0],
+    LeftLeg: [-1.4, 0, 0],
     RightUpLeg: [-1.4, 0, -0.06],
-    RightLeg: [1.45, 0, 0],
+    RightLeg: [-1.4, 0, 0],
   },
   // 2: Skills (standing, presenting with right arm)
   {
     Spine: [0, 0.06, 0],
     Head: [0, -0.06, 0],
-    LeftArm: [0.08, 0, 0.18],
+    LeftArm: [1.15, 0, 0.05],
     LeftForeArm: [-0.25, 0, 0],
-    RightArm: [0.45, -0.2, -0.65],
-    RightForeArm: [-0.6, 0, 0],
+    RightArm: [0.55, -0.25, 0.35],
+    RightForeArm: [-0.55, 0, 0],
     LeftUpLeg: [0, 0, 0.03],
     LeftLeg: [0.04, 0, 0],
     RightUpLeg: [0, 0, -0.03],
@@ -81,9 +81,9 @@ const SECTION_POSES: BoneOffsets[] = [
   {
     Spine: [0.02, 0.04, 0],
     Head: [-0.04, 0.05, 0],
-    LeftArm: [0.1, 0, 0.18],
+    LeftArm: [1.15, 0, 0.05],
     LeftForeArm: [-0.2, 0, 0],
-    RightArm: [0.75, 0.1, -0.35],
+    RightArm: [0.65, 0.1, 0.55],
     RightForeArm: [-0.85, 0, 0],
     LeftUpLeg: [0, 0, 0.03],
     LeftLeg: [0.03, 0, 0],
@@ -94,9 +94,9 @@ const SECTION_POSES: BoneOffsets[] = [
   {
     Spine: [0, 0.1, 0],
     Head: [0, -0.08, 0],
-    LeftArm: [0.12, 0, 0.2],
+    LeftArm: [1.15, 0, 0.05],
     LeftForeArm: [-0.3, 0, 0],
-    RightArm: [0.5, -0.35, -0.45],
+    RightArm: [0.6, -0.35, 0.45],
     RightForeArm: [-0.45, 0, 0],
     LeftUpLeg: [0, 0, 0.04],
     LeftLeg: [0.04, 0, 0],
@@ -107,9 +107,9 @@ const SECTION_POSES: BoneOffsets[] = [
   {
     Spine: [0.08, 0, 0],
     Head: [0, 0, 0],
-    LeftArm: [0, 0, 0.14],
+    LeftArm: [1.15, 0, 0],
     LeftForeArm: [-0.35, 0, 0],
-    RightArm: [0, 0, -0.14],
+    RightArm: [1.15, 0, 0],
     RightForeArm: [-0.35, 0, 0],
     LeftUpLeg: [0, 0, 0],
     LeftLeg: [0.1, 0, 0],
@@ -120,14 +120,14 @@ const SECTION_POSES: BoneOffsets[] = [
   {
     Spine: [0.02, -0.05, 0],
     Head: [-0.04, 0.08, 0.04],
-    LeftArm: [0.35, 0, 0.25],
+    LeftArm: [1.05, 0, 0.2],
     LeftForeArm: [-0.75, 0, 0],
-    RightArm: [-0.3, 0.1, -2.15],
-    RightForeArm: [-0.5, 0, 0],
+    RightArm: [-0.25, 0.1, -0.65],
+    RightForeArm: [-0.65, 0, 0],
     LeftUpLeg: [-1.35, 0, 0.08],
-    LeftLeg: [1.4, 0, 0],
+    LeftLeg: [-1.35, 0, 0],
     RightUpLeg: [-1.35, 0, -0.08],
-    RightLeg: [1.4, 0, 0],
+    RightLeg: [-1.35, 0, 0],
   },
 ];
 
@@ -179,16 +179,21 @@ function AvatarModel({
 
   // Normalize scale and ground the avatar at y = 0
   const normalized = useMemo(() => {
+    scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(scene);
     const size = new THREE.Vector3();
     box.getSize(size);
-    const scale = size.y > 0 ? 1.72 / size.y : 1;
-    const minY = box.min.y * scale;
+    const scale =
+      Number.isFinite(size.y) && size.y > 0.05 && size.y < 500
+        ? 1.72 / size.y
+        : 1;
+    const minY = Number.isFinite(box.min.y) ? box.min.y * scale : 0;
 
     scene.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
+        obj.frustumCulled = false;
       }
     });
 
@@ -364,6 +369,10 @@ class ModelErrorBoundary extends Component<
 
   static getDerivedStateFromError() {
     return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error("AvatarModel failed to load:", error);
   }
 
   render() {

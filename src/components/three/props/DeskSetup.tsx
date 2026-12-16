@@ -56,7 +56,7 @@ export function DeskSetup({ progress, reducedMotion }: DeskSetupProps) {
 
   return (
     <PropStage sectionIndex={1} progress={progress} reducedMotion={reducedMotion}>
-      <group position={[-1.0, 0, 0.72]} rotation={[0, 0.45, 0]}>
+      <group position={[-1.45, 0, -0.15]} rotation={[0, Math.PI - 0.55, 0]}>
         {/* Tabletop */}
         <RoundedBox
           args={[1.45, 0.06, 0.72]}

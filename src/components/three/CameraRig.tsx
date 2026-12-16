@@ -15,20 +15,20 @@ interface CameraStage {
 }
 
 const CAMERA_STAGES: CameraStage[] = [
-  // 0: Hero — centered slightly high, character seated on stage
-  { pos: [0, 1.45, 4.2], lookAt: [0, 0.95, 0] },
-  // 1: About — framed for character on left, bio on right
-  { pos: [-0.3, 1.35, 3.8], lookAt: [-0.55, 0.95, 0] },
-  // 2: Skills — character left-center
-  { pos: [-0.25, 1.3, 4.0], lookAt: [-0.35, 0.98, 0] },
-  // 3: AI Toolkit — character left-center, closer upper body
-  { pos: [-0.2, 1.35, 3.7], lookAt: [-0.35, 1.05, 0] },
-  // 4: Projects — pulled back slightly for left character + frame
-  { pos: [-0.45, 1.3, 4.4], lookAt: [-0.5, 0.95, 0] },
+  // 0: Hero — centered, character seated on purple keycap above bottom text
+  { pos: [0, 1.48, 4.7], lookAt: [0, 0.56, 0] },
+  // 1: About — framed for back-right 3/4 desk view on left, bio on right
+  { pos: [-0.2, 1.38, 4.15], lookAt: [-0.45, 0.92, 0] },
+  // 2: Skills — character center-left, floating icons on left
+  { pos: [-0.2, 1.3, 4.15], lookAt: [-0.25, 0.98, 0] },
+  // 3: AI Toolkit — character center-left, closer upper body
+  { pos: [-0.18, 1.34, 3.85], lookAt: [-0.25, 1.04, 0] },
+  // 4: Projects — pulled back for far-left character + center-left frame
+  { pos: [-0.25, 1.32, 4.75], lookAt: [-0.3, 0.95, 0] },
   // 5: Journey — side-ish tracking shot along the path
   { pos: [0, 1.4, 4.7], lookAt: [0, 0.95, 0] },
-  // 6: Contact — framed for character on right, "Say hi." above
-  { pos: [0.35, 1.3, 3.8], lookAt: [0.55, 0.9, 0] },
+  // 6: Contact — framed for character on right lime keycap, "Say hi." above
+  { pos: [0.35, 1.32, 4.1], lookAt: [0.45, 0.9, 0] },
 ];
 
 export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
