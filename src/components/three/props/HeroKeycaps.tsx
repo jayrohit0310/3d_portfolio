@@ -52,7 +52,7 @@ const KEY_SPECS: FloatingKeySpec[] = [
   },
   {
     letter: "A",
-    position: [0.05, 2.05, -0.95],
+    position: [0.05, 1.82, -0.95],
     rotation: [0.55, -0.06, 0.06],
     bg: "#f8fafc",
     ink: "#111216",

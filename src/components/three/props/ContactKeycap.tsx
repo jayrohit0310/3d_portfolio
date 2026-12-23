@@ -1,4 +1,5 @@
 import { RoundedBox } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
 import { PropStage } from "./PropStage";
 
 interface ContactKeycapProps {
@@ -7,9 +8,13 @@ interface ContactKeycapProps {
 }
 
 export function ContactKeycap({ progress, reducedMotion }: ContactKeycapProps) {
+  const { size } = useThree();
+  const isMobile = size.width < 768;
+  const x = isMobile ? 1.05 * 0.28 : 1.05;
+
   return (
     <PropStage sectionIndex={6} progress={progress} reducedMotion={reducedMotion}>
-      <group position={[1.05, 0.12, 0.1]} rotation={[0, -0.35, 0]}>
+      <group position={[x, 0.12, 0.1]} rotation={[0, -0.35, 0]}>
         {/* Lime keycap base */}
         <RoundedBox
           args={[1.2, 0.28, 1.05]}

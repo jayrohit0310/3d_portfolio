@@ -20,7 +20,7 @@ interface StageTransform {
 
 const CHARACTER_STAGES: StageTransform[] = [
   // 0: Hero — centered, seated on purple keycap
-  { x: 0, y: -0.22, z: 0, rotY: 0 },
+  { x: 0, y: -0.14, z: 0, rotY: 0 },
   // 1: About — left side, back-right 3/4 view facing desk/monitor
   { x: -1.74, y: -0.22, z: 0.32, rotY: Math.PI - 0.55 },
   // 2: Skills — center-left, standing
@@ -32,7 +32,7 @@ const CHARACTER_STAGES: StageTransform[] = [
   // 5: Journey — walks left-to-right across the timeline
   { x: -0.9, y: 0, z: 0, rotY: Math.PI / 2 - 0.2 },
   // 6: Contact — right side, seated on lime keycap & waving
-  { x: 1.05, y: -0.24, z: 0.15, rotY: -0.25 },
+  { x: 1.05, y: -0.3, z: 0.12, rotY: -0.25 },
 ];
 
 type BoneOffsets = Record<string, [number, number, number]>;
@@ -147,12 +147,8 @@ function useStageTransform(
     const a = CHARACTER_STAGES[index];
     const b = CHARACTER_STAGES[nextIndex];
 
-    // Journey walk translation along X while in section 5
-    const journeyStrideX =
-      index === 5 ? lerp(0, 1.5, t) : index > 5 ? 0 : 0;
-
     const xScale = isMobile ? 0.28 : 1;
-    const goalX = (lerp(a.x, b.x, t) + journeyStrideX) * xScale;
+    const goalX = lerp(a.x, b.x, t) * xScale;
     const goalY =
       lerp(a.y, b.y, t) +
       (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.8) * 0.015);

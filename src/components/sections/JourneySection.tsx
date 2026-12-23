@@ -10,7 +10,7 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative flex min-h-screen flex-col justify-center px-5 py-24 sm:px-10 lg:px-16"
+      className="relative flex min-h-[100svh] flex-col justify-center px-4 py-24 pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         <p className="font-mono-label mb-2 text-xs font-medium tracking-widest text-[var(--text-muted)] uppercase">
@@ -73,7 +73,7 @@ export function JourneySection() {
                 >
                   {item.indexLabel}
                 </span>
-                <span className="font-mono-label hidden text-[11px] font-medium text-[var(--text-secondary)] sm:block">
+                <span className="font-mono-label text-[10px] font-medium text-[var(--text-secondary)] sm:text-[11px]">
                   {item.period}
                 </span>
               </button>

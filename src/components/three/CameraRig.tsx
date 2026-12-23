@@ -41,9 +41,9 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
     const a = CAMERA_STAGES[index];
     const b = CAMERA_STAGES[nextIndex];
 
-    // On mobile, pull camera back slightly and center X so text doesn't crowd the character
-    const zOffset = isMobile ? 1.15 : 0;
-    const xScale = isMobile ? 0.35 : 1;
+    // On mobile, pull camera back and center X so character + props fit in narrow portrait viewports
+    const zOffset = isMobile ? 1.35 : 0;
+    const xScale = isMobile ? 0.28 : 1;
 
     const goalPosX = lerp(a.pos[0], b.pos[0], t) * xScale;
     const goalPosY = lerp(a.pos[1], b.pos[1], t);

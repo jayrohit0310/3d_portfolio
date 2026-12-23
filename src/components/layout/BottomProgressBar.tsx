@@ -33,7 +33,7 @@ export function BottomProgressBar({
         </div>
 
         {/* Center: section progress bar */}
-        <div className="relative flex flex-1 items-center justify-between gap-1 px-1 sm:px-4">
+        <div className="relative flex flex-1 items-center justify-between gap-0.5 px-1 sm:gap-1 sm:px-4">
           <div
             aria-hidden="true"
             className="absolute inset-x-3 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[var(--border-subtle)]"
@@ -54,7 +54,7 @@ export function BottomProgressBar({
                 onClick={() => onSelectSection(section.id)}
                 aria-label={`Jump to ${section.label}`}
                 aria-current={isActive ? "step" : undefined}
-                className="group relative z-10 flex flex-col items-center gap-1 px-1 py-0.5 focus-visible:outline-none"
+                className="group relative z-10 flex min-h-[28px] min-w-[20px] flex-col items-center justify-center gap-1 px-0.5 py-0.5 focus-visible:outline-none sm:min-h-0 sm:min-w-0 sm:px-1"
               >
                 <span
                   className={`block h-2.5 w-2.5 rounded-full border-2 transition-all ${
@@ -92,7 +92,7 @@ export function BottomProgressBar({
                 key={mode}
                 type="button"
                 onClick={() => onChangeTheme(mode)}
-                className={`rounded-full px-2 py-1 font-mono-label text-[10px] font-semibold uppercase tracking-wide transition-colors sm:px-2.5 ${
+                className={`rounded-full px-1.5 py-1 font-mono-label text-[9px] font-semibold uppercase tracking-wide transition-colors sm:px-2.5 sm:text-[10px] ${
                   active
                     ? "bg-[var(--text-primary)] text-[var(--bg-mid)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

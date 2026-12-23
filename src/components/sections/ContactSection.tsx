@@ -5,15 +5,15 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative flex min-h-screen flex-col justify-between px-5 pt-24 pb-28 sm:px-10 lg:px-16"
+      className="relative flex min-h-[100svh] flex-col justify-between px-4 pt-24 pb-24 sm:px-10 sm:pb-28 lg:px-16"
     >
-      <div className="mx-auto my-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-12">
+      <div className="mx-auto my-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left: Copy + CTA */}
         <div className="lg:col-span-6">
           <p className="font-mono-label mb-3 text-xs font-medium tracking-widest text-[var(--text-muted)] uppercase">
             {CONTACT_CONTENT.eyebrow}
           </p>
-          <h2 className="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
             {CONTACT_CONTENT.headline}
           </h2>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
@@ -53,7 +53,7 @@ export function ContactSection() {
 
         {/* Right: Oversized "Say hi." above 3D lime keycap stage */}
         <div className="flex flex-col items-center justify-start text-center lg:col-span-6 lg:min-h-[260px]">
-          <p className="text-6xl font-extrabold tracking-tighter text-[var(--accent-purple)] sm:text-8xl">
+          <p className="text-5xl font-extrabold tracking-tighter text-[var(--accent-purple)] sm:text-8xl">
             {CONTACT_CONTENT.displayGreeting}
           </p>
         </div>

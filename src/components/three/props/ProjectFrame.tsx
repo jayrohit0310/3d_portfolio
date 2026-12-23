@@ -1,5 +1,5 @@
 import { RoundedBox } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { PROJECTS_CONTENT, type ProjectItem } from "../../../data/content";
@@ -227,6 +227,8 @@ export function ProjectFrame({
 }: ProjectFrameProps) {
   const frameRef = useRef<THREE.Group>(null);
   const flipTargetRef = useRef(0);
+  const { size } = useThree();
+  const isDesktop = size.width >= 1024;
   const items = PROJECTS_CONTENT.items;
   const safeIndex = Math.max(0, Math.min(items.length - 1, activeProjectIndex));
 
@@ -266,6 +268,7 @@ export function ProjectFrame({
     <PropStage sectionIndex={4} progress={progress} reducedMotion={reducedMotion}>
       <group
         ref={frameRef}
+        visible={isDesktop}
         position={[-0.48, 1.05, 0.15]}
         rotation={[0, -0.14, 0]}
         scale={0.92}

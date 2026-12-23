@@ -29,7 +29,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative flex min-h-screen flex-col justify-center px-5 py-24 sm:px-10 lg:px-16"
+      className="relative flex min-h-[100svh] flex-col justify-center px-4 py-24 pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto w-full max-w-6xl">
         <p className="font-mono-label mb-2 text-xs font-medium tracking-widest text-[var(--text-muted)] uppercase">
@@ -42,7 +42,7 @@ export function ProjectsSection({
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
           {/* Center-left: Mobile card preview; desktop uses the 3D ProjectFrame */}
           <div className="lg:col-span-8">
-            <div className="glass-card relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-[var(--border-subtle)] p-6 sm:p-8 lg:pointer-events-none lg:opacity-0">
+            <div className="glass-card relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-[var(--border-subtle)] p-4 sm:rounded-[2rem] sm:p-8 lg:pointer-events-none lg:opacity-0">
               {showScreenshot && (
                 <>
                   <img
@@ -66,9 +66,9 @@ export function ProjectsSection({
                 </span>
               </div>
 
-              <div className="relative z-10 my-auto py-4">
+              <div className="relative z-10 my-auto py-2 sm:py-4">
                 <p
-                  className={`mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                  className={`mt-1 text-lg font-extrabold tracking-tight sm:mt-2 sm:text-3xl ${
                     showScreenshot ? "text-white" : "text-[var(--text-primary)]"
                   }`}
                 >

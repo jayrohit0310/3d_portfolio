@@ -43,7 +43,7 @@ export function MenuOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg-mid)]/95 p-6 backdrop-blur-2xl sm:p-10"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[var(--bg-mid)]/95 p-5 backdrop-blur-2xl sm:p-10"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export function MenuOverlay({
                 onSelectSection(section.id);
                 onClose();
               }}
-              className={`group flex items-baseline gap-4 rounded-2xl px-4 py-3 text-left transition-colors ${
+              className={`group flex items-baseline gap-4 rounded-2xl px-4 py-2.5 text-left transition-colors sm:py-3 ${
                 isActive
                   ? "bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]"
                   : "hover:bg-[var(--surface-card)]"

@@ -1,5 +1,5 @@
 import { RoundedBox } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 import { PropStage } from "./PropStage";
@@ -12,6 +12,9 @@ interface FloatingIconsProps {
 export function FloatingIcons({ progress, reducedMotion }: FloatingIconsProps) {
   const skillsOrbitRef = useRef<THREE.Group>(null);
   const aiOrbitRef = useRef<THREE.Group>(null);
+  const { size } = useThree();
+  const isMobile = size.width < 768;
+  const orbitX = isMobile ? -0.55 : -1.35;
 
   useFrame((state) => {
     if (reducedMotion) return;
@@ -30,7 +33,7 @@ export function FloatingIcons({ progress, reducedMotion }: FloatingIconsProps) {
     <>
       {/* Section 2: Skills floating rounded chart & code blocks */}
       <PropStage sectionIndex={2} progress={progress} reducedMotion={reducedMotion}>
-        <group ref={skillsOrbitRef} position={[-1.35, 1.45, 0.35]}>
+        <group ref={skillsOrbitRef} position={[orbitX, 1.45, 0.35]}>
           {/* Rounded bar chart trio */}
           <RoundedBox args={[0.14, 0.28, 0.14]} radius={0.04} position={[-0.22, -0.06, 0]} castShadow>
             <meshStandardMaterial color="#6d28d9" roughness={0.4} />
@@ -52,7 +55,7 @@ export function FloatingIcons({ progress, reducedMotion }: FloatingIconsProps) {
 
       {/* Section 3: AI Toolkit floating sparkle & bot/orb shapes */}
       <PropStage sectionIndex={3} progress={progress} reducedMotion={reducedMotion}>
-        <group ref={aiOrbitRef} position={[-1.35, 1.48, 0.4]}>
+        <group ref={aiOrbitRef} position={[orbitX, 1.48, 0.4]}>
           {/* Central AI crystal/orb */}
           <mesh position={[0, 0.05, 0]} castShadow>
             <octahedronGeometry args={[0.2, 1]} />

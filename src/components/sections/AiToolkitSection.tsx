@@ -10,12 +10,12 @@ export function AiToolkitSection() {
   return (
     <section
       id="ai-toolkit"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 py-24 sm:px-10 lg:px-16"
+      className="relative flex min-h-[100svh] items-center overflow-hidden px-4 py-24 pb-28 sm:px-10 lg:px-16"
     >
       {/* Oversized watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center text-6xl font-extrabold tracking-tighter text-[var(--text-watermark)] sm:text-8xl lg:text-[10rem]"
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center text-5xl font-extrabold tracking-tighter text-[var(--text-watermark)] sm:text-8xl lg:text-[10rem]"
       >
         {AI_TOOLKIT_CONTENT.watermark}
       </div>
@@ -38,7 +38,7 @@ export function AiToolkitSection() {
                 type="button"
                 onClick={() => setActiveId(item.id)}
                 aria-expanded={isActive}
-                className={`glass-card w-full rounded-2xl p-5 text-left transition-all ${
+                className={`glass-card w-full rounded-2xl p-4 text-left transition-all sm:p-5 ${
                   isActive
                     ? `border-l-4 ${ACCENT_BORDER_CLASS[item.accent]}`
                     : "opacity-80 hover:opacity-100"
@@ -56,7 +56,7 @@ export function AiToolkitSection() {
                 </div>
 
                 {isActive && (
-                  <div className="mt-3 pl-10">
+                  <div className="mt-3 pl-8 sm:pl-10">
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                       {item.description}
                     </p>
